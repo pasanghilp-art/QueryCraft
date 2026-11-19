@@ -1,6 +1,7 @@
 .page {
   display: grid;
   gap: 1.25rem;
+  padding-bottom: 2rem;
 }
 .top {
   display: flex;
