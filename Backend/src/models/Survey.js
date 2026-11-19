@@ -23,6 +23,7 @@ const questionSchema = new mongoose.Schema(
 const surveySchema = new mongoose.Schema(
   {
     id: { type: String, required: true, unique: true, index: true },
+    ownerId: { type: mongoose.Schema.Types.ObjectId, ref: 'Admin', required: true, index: true },
     title: { type: String, required: true },
     description: { type: String, default: '' },
     status: { type: String, enum: ['draft', 'published'], default: 'draft', required: true },

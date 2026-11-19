@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs';
 import app from './src/app.js';
 import { connectDatabase } from './src/config/database.js';
 import Admin from './src/models/Admin.js';
+import Survey from './src/models/Survey.js';
 
 function requiredEnv(name) {
   const value = process.env[name]?.trim();
@@ -12,11 +13,22 @@ function requiredEnv(name) {
 
 async function ensureBootstrapAdmin(email, password) {
   const existing = await Admin.findOne({ email });
-  if (existing) return;
+  if (existing) return existing;
 
   const passwordHash = await bcrypt.hash(password, 12);
-  await Admin.create({ email, passwordHash, role: 'admin' });
+  const admin = await Admin.create({ email, passwordHash, role: 'admin' });
   console.info(`Created bootstrap admin: ${email}`);
+  return admin;
+}
+
+async function assignLegacySurveys(adminId) {
+  const result = await Survey.updateMany(
+    { $or: [{ ownerId: { $exists: false } }, { ownerId: null }] },
+    { $set: { ownerId: adminId } }
+  );
+  if (result.modifiedCount > 0) {
+    console.info(`Assigned ${result.modifiedCount} existing surveys to the bootstrap admin.`);
+  }
 }
 
 async function start() {
@@ -35,7 +47,8 @@ async function start() {
   }
 
   await connectDatabase(requiredEnv('MONGODB_URI'));
-  await ensureBootstrapAdmin(adminEmail, adminPassword);
+  const bootstrapAdmin = await ensureBootstrapAdmin(adminEmail, adminPassword);
+  await assignLegacySurveys(bootstrapAdmin._id);
 
   app.listen(port, () => {
     console.info(`QueryCraft API listening on port ${port}`);
