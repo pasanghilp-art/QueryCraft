@@ -34,10 +34,6 @@ export default function Login() {
       setError('Enter your email and password.');
       return;
     }
-    if (mode === 'signup' && password.length < 8) {
-      setError('Password must be at least 8 characters.');
-      return;
-    }
     if (mode === 'signup' && password !== confirmPassword) {
       setError('Passwords do not match.');
       return;
@@ -99,7 +95,6 @@ export default function Login() {
             type="password"
             className="input"
             autoComplete={isSignup ? 'new-password' : 'current-password'}
-            minLength={isSignup ? 8 : undefined}
             maxLength={72}
             required
             value={password}
@@ -117,7 +112,6 @@ export default function Login() {
               type="password"
               className="input"
               autoComplete="new-password"
-              minLength={8}
               maxLength={72}
               required
               value={confirmPassword}

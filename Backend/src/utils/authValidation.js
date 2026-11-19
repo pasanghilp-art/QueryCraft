@@ -9,8 +9,8 @@ export function validateRegistration(body) {
   if (!EMAIL_PATTERN.test(email) || email.length > 254) {
     throw new HttpError(422, 'Enter a valid email address.');
   }
-  if (password.length < 8 || Buffer.byteLength(password, 'utf8') > 72) {
-    throw new HttpError(422, 'Password must be between 8 and 72 bytes.');
+  if (!password || Buffer.byteLength(password, 'utf8') > 72) {
+    throw new HttpError(422, 'Password is required and must be no more than 72 bytes.');
   }
   return { email, password };
 }

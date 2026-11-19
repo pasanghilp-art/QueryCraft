@@ -32,4 +32,4 @@ comma-separated list of allowed browser origins.
 Admin requests use `Authorization: Bearer <token>`. Request validation errors
 return status `422` with a JSON `message` and, when available, a `details` object.
 Signup creates an admin account with a bcrypt-hashed password. Passwords must be
-8–72 UTF-8 bytes; duplicate email addresses are rejected.
+non-empty and no more than 72 UTF-8 bytes; duplicate email addresses are rejected.

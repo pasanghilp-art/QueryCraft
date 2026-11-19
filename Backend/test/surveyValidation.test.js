@@ -70,13 +70,13 @@ test('rejects missing required visible answers with question-level details', () 
   );
 });
 
-test('normalizes new account email and rejects weak registration data', () => {
-  assert.deepEqual(validateRegistration({ email: ' New@Example.com ', password: 'securepass' }), {
+test('normalizes new account email and accepts passwords shorter than eight characters', () => {
+  assert.deepEqual(validateRegistration({ email: ' New@Example.com ', password: 'short' }), {
     email: 'new@example.com',
-    password: 'securepass',
+    password: 'short',
   });
   assert.throws(
-    () => validateRegistration({ email: 'not-an-email', password: 'short' }),
+    () => validateRegistration({ email: 'new@example.com', password: '' }),
     (error) => error.status === 422
   );
 });
