@@ -1,0 +1,126 @@
+.page {
+  display: grid;
+  gap: 1.5rem;
+}
+.back {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+.summary {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-left: 5px solid var(--accent);
+  border-radius: 3px;
+}
+.total {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.totalLabel {
+  flex: 1;
+  color: var(--muted);
+  font-weight: 600;
+}
+.empty {
+  padding: 1.5rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: 3px;
+  color: var(--muted);
+}
+.questions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+.question {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+}
+.qTitle {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.barRow {
+  display: grid;
+  grid-template-columns: minmax(6rem, 12rem) 1fr minmax(5rem, auto);
+  align-items: center;
+  gap: 0.75rem;
+}
+.barLabel {
+  overflow-wrap: anywhere;
+}
+.track {
+  height: 1.1rem;
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+}
+.fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.barValue {
+  text-align: right;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.rating {
+  display: grid;
+  gap: 0.75rem;
+}
+.average {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.outOf {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.textList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 24rem;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+}
+.textList li {
+  padding: 0.75rem 1rem;
+  overflow-wrap: anywhere;
+}
+.textList li + li {
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 560px) {
+  .barRow {
+    grid-template-columns: 1fr 1fr;
+  }
+  .track {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}

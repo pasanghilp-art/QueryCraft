@@ -1,0 +1,57 @@
+.card {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-left: 5px solid var(--accent);
+  border-radius: 3px;
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.title {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.type {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.tools {
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+.field {
+  min-width: 0;
+}
+.options {
+  list-style: none;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.optionRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+  align-items: center;
+}
+.required {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.required input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--accent);
+}

@@ -1,0 +1,30 @@
+.page {
+  padding: 2rem 1rem 4rem;
+}
+.sheet {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2rem 2rem 2.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-top: 8px solid var(--accent);
+  border-radius: 3px;
+}
+.header {
+  padding-bottom: 1.5rem;
+}
+.description {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  max-width: 60ch;
+  white-space: pre-line;
+}
+.footer {
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--ink);
+}
+@media (max-width: 560px) {
+  .sheet {
+    padding: 1.25rem 1.1rem 1.75rem;
+  }
+}

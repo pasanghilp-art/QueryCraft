@@ -1,0 +1,133 @@
+.fieldset {
+  margin: 0;
+  padding: 1.5rem 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+.legend {
+  padding: 0;
+  margin-bottom: 0.9rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.number {
+  color: var(--accent);
+}
+.required,
+.optional {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.options {
+  display: grid;
+  gap: 0.5rem;
+}
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: #fff;
+  cursor: pointer;
+}
+.option:hover {
+  border-color: var(--ink);
+}
+/* The selected answer gets the highlighter treatment. */
+.option:has(input:checked) {
+  background: var(--mark);
+  border-color: var(--ink);
+}
+.option:has(input:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.control {
+  appearance: none;
+  flex: none;
+  display: grid;
+  place-content: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin: 0;
+  border: 2px solid var(--ink);
+  background: #fff;
+}
+.control:focus-visible {
+  outline: none;
+}
+.radio {
+  border-radius: 50%;
+}
+.check {
+  border-radius: 2px;
+}
+.control::after {
+  content: '';
+  background: var(--ink);
+  transform: scale(0);
+  transition: transform 0.1s;
+}
+.radio::after {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+}
+.check::after {
+  width: 0.8rem;
+  height: 0.8rem;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0, 43% 62%);
+}
+.control:checked::after {
+  transform: scale(1);
+}
+
+.rating {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.ratingItem {
+  position: relative;
+  cursor: pointer;
+}
+.ratingItem input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.ratingBox {
+  display: grid;
+  place-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  background: #fff;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+.ratingItem:hover .ratingBox {
+  background: #f4f6fa;
+}
+.ratingItem input:checked + .ratingBox {
+  background: var(--mark);
+}
+.ratingItem input:focus-visible + .ratingBox {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
