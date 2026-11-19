@@ -1,6 +1,8 @@
 import { clearToken, getToken, setToken } from './token.js';
 
-const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:4000/api').replace(/\/+$/, '');
+const API_URL = (
+  import.meta.env.VITE_API_URL || 'https://querycraft-ifxv.onrender.com/api'
+).replace(/\/+$/, '');
 
 export class ApiError extends Error {
   constructor(status, message, details) {

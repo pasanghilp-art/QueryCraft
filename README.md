@@ -24,7 +24,7 @@ npm run dev
 ```
 
 Vite runs on `http://localhost:5173` by default. `VITE_API_URL` defaults to
-`http://localhost:4000/api`; set it in the root `.env` if the backend runs elsewhere.
+`https://querycraft-ifxv.onrender.com/api`; override it in the root `.env` if needed.
 The first backend startup creates the admin account configured in `Backend/.env`.
 The login page also lets visitors create an account; signed-up accounts can then sign in.
 All accounts currently have admin access to the survey workspace.
