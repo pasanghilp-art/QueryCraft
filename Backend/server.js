@@ -1,8 +1,8 @@
 import 'dotenv/config';
 import bcrypt from 'bcryptjs';
-import app from './app.js';
-import { connectDatabase } from './config/database.js';
-import Admin from './models/Admin.js';
+import app from './src/app.js';
+import { connectDatabase } from './src/config/database.js';
+import Admin from './src/models/Admin.js';
 
 function requiredEnv(name) {
   const value = process.env[name]?.trim();
