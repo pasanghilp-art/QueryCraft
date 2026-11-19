@@ -1,4 +1,4 @@
-# Tally: QueryCraft (frontend phase)
+# QueryCraft (frontend phase)
 
 React + JavaScript + Vite, styled with plain CSS / CSS Modules.
 The backend does not exist yet; a mock API stands in for it.
