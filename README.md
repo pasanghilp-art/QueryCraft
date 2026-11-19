@@ -26,6 +26,8 @@ npm run dev
 Vite runs on `http://localhost:5173` by default. `VITE_API_URL` defaults to
 `http://localhost:4000/api`; set it in the root `.env` if the backend runs elsewhere.
 The first backend startup creates the admin account configured in `Backend/.env`.
+The login page also lets visitors create an account; signed-up accounts can then sign in.
+All accounts currently have admin access to the survey workspace.
 See [Backend/README.md](./Backend/README.md) for backend setup and endpoints.
 
 ## Routes

@@ -42,6 +42,12 @@ const publicSurveyPath = (id) => `/public/surveys/${encodeURIComponent(id)}`;
 
 export const api = {
   auth: {
+    signup(email, password) {
+      return request('/auth/signup', {
+        method: 'POST',
+        body: { email, password },
+      });
+    },
     async login(email, password) {
       const result = await request('/auth/login', {
         method: 'POST',

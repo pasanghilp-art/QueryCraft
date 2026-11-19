@@ -26,12 +26,17 @@ export function AuthProvider({ children }) {
     return loggedIn;
   }, []);
 
+  const signup = useCallback((email, password) => api.auth.signup(email, password), []);
+
   const logout = useCallback(() => {
     api.auth.logout();
     setUser(null);
   }, []);
 
-  const value = useMemo(() => ({ user, loading, login, logout }), [user, loading, login, logout]);
+  const value = useMemo(
+    () => ({ user, loading, login, signup, logout }),
+    [user, loading, login, signup, logout]
+  );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 

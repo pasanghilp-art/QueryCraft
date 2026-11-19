@@ -18,13 +18,20 @@
   font-size: 2.2rem;
   font-weight: 800;
 }
-.demo {
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 0.9rem;
+.success {
+  color: #176b3a;
+  margin: 0;
 }
-.demo code {
-  background: var(--mark);
-  padding: 0.05rem 0.3rem;
+.switch {
+  justify-self: center;
+  border: 0;
+  padding: 0.25rem;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.switch:disabled {
+  cursor: wait;
 }

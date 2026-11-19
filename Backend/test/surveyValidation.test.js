@@ -4,6 +4,7 @@ import {
   normalizeSurveyDraft,
   validateAndPickAnswers,
 } from '../src/utils/surveyValidation.js';
+import { validateRegistration } from '../src/utils/authValidation.js';
 
 function makeDraft() {
   return {
@@ -66,5 +67,16 @@ test('rejects missing required visible answers with question-level details', () 
   assert.throws(
     () => validateAndPickAnswers(survey.questions, { q_used: 'yes' }),
     (error) => error.status === 422 && error.details.q_rating === 'This question is required.'
+  );
+});
+
+test('normalizes new account email and rejects weak registration data', () => {
+  assert.deepEqual(validateRegistration({ email: ' New@Example.com ', password: 'securepass' }), {
+    email: 'new@example.com',
+    password: 'securepass',
+  });
+  assert.throws(
+    () => validateRegistration({ email: 'not-an-email', password: 'short' }),
+    (error) => error.status === 422
   );
 });

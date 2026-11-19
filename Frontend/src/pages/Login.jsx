@@ -1,93 +1,156 @@
-import { useState } from "react";
-import { Navigate, useLocation, useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext.jsx";
-import s from "./Login.module.css";
+import { useState } from 'react';
+import { Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext.jsx';
+import s from './Login.module.css';
 
 export default function Login() {
-    const { user, loading, login } = useAuth();
-    const navigate = useNavigate();
-    const location = useLocation();
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
-    const [error, setError] = useState("");
-    const [submitting, setSubmitting] = useState(false);
+  const { user, loading, login, signup } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [mode, setMode] = useState('login');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
-    const destination = location.state?.from?.pathname || "/admin";
+  const destination = location.state?.from?.pathname || '/admin';
 
-    if (!loading && user) return <Navigate to={destination} replace />;
+  if (!loading && user) return <Navigate to={destination} replace />;
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        setError("");
-        if (!email.trim() || !password) {
-            setError("Enter your email and password.");
-            return;
-        }
-        setSubmitting(true);
-        try {
-            await login(email, password);
-            navigate(destination, { replace: true });
-        } catch (err) {
-            setError(err.message);
-            setSubmitting(false);
-        }
-    };
+  const switchMode = () => {
+    setMode((current) => (current === 'login' ? 'signup' : 'login'));
+    setError('');
+    setSuccess('');
+  };
 
-    return (
-        <main className={s.page}>
-            <form className={s.panel} onSubmit={handleSubmit} noValidate>
-                <h1 className={s.brand}>QueryCraft</h1>
-                <p className="hint">
-                    Sign in to build surveys and read the results.
-                </p>
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    setError('');
+    setSuccess('');
 
-                <div>
-                    <label className="label" htmlFor="email">
-                        Email
-                    </label>
-                    <input
-                        id="email"
-                        type="email"
-                        className="input"
-                        autoComplete="username"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                    />
-                </div>
+    if (!email.trim() || !password) {
+      setError('Enter your email and password.');
+      return;
+    }
+    if (mode === 'signup' && password.length < 8) {
+      setError('Password must be at least 8 characters.');
+      return;
+    }
+    if (mode === 'signup' && password !== confirmPassword) {
+      setError('Passwords do not match.');
+      return;
+    }
 
-                <div>
-                    <label className="label" htmlFor="password">
-                        Password
-                    </label>
-                    <input
-                        id="password"
-                        type="password"
-                        className="input"
-                        autoComplete="current-password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                    />
-                </div>
+    setSubmitting(true);
+    try {
+      if (mode === 'signup') {
+        await signup(email, password);
+        setMode('login');
+        setPassword('');
+        setConfirmPassword('');
+        setSuccess('Account created. Sign in with your new account.');
+      } else {
+        await login(email, password);
+        navigate(destination, { replace: true });
+      }
+    } catch (submitError) {
+      setError(submitError.message || 'Something went wrong. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
-                {error && (
-                    <p role="alert" className="errorText">
-                        {error}
-                    </p>
-                )}
+  const isSignup = mode === 'signup';
 
-                <button
-                    type="submit"
-                    className="btn btn-primary"
-                    disabled={submitting}
-                >
-                    {submitting ? "Signing in..." : "Sign in"}
-                </button>
+  return (
+    <main className={s.page}>
+      <form className={s.panel} onSubmit={handleSubmit} noValidate>
+        <h1 className={s.brand}>QueryCraft</h1>
+        <p className="hint">
+          {isSignup
+            ? 'Create an account to build surveys and read the results.'
+            : 'Sign in to build surveys and read the results.'}
+        </p>
 
-                <p className={s.demo}>
-                    Demo admin: <code>admin@example.com</code> /{" "}
-                    <code>admin123</code>
-                </p>
-            </form>
-        </main>
-    );
+        <div>
+          <label className="label" htmlFor="email">
+            Email
+          </label>
+          <input
+            id="email"
+            type="email"
+            className="input"
+            autoComplete="username"
+            maxLength={254}
+            required
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+          />
+        </div>
+
+        <div>
+          <label className="label" htmlFor="password">
+            Password
+          </label>
+          <input
+            id="password"
+            type="password"
+            className="input"
+            autoComplete={isSignup ? 'new-password' : 'current-password'}
+            minLength={isSignup ? 8 : undefined}
+            maxLength={72}
+            required
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+          />
+        </div>
+
+        {isSignup && (
+          <div>
+            <label className="label" htmlFor="confirmPassword">
+              Confirm password
+            </label>
+            <input
+              id="confirmPassword"
+              type="password"
+              className="input"
+              autoComplete="new-password"
+              minLength={8}
+              maxLength={72}
+              required
+              value={confirmPassword}
+              onChange={(event) => setConfirmPassword(event.target.value)}
+            />
+          </div>
+        )}
+
+        {error && (
+          <p role="alert" className="errorText">
+            {error}
+          </p>
+        )}
+        {success && (
+          <p role="status" className={s.success}>
+            {success}
+          </p>
+        )}
+
+        <button type="submit" className="btn btn-primary" disabled={submitting}>
+          {submitting
+            ? isSignup
+              ? 'Creating account...'
+              : 'Signing in...'
+            : isSignup
+              ? 'Create account'
+              : 'Sign in'}
+        </button>
+
+        <button type="button" className={s.switch} onClick={switchMode} disabled={submitting}>
+          {isSignup ? 'Already have an account? Sign in' : 'New here? Create an account'}
+        </button>
+      </form>
+    </main>
+  );
 }
