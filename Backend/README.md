@@ -34,3 +34,7 @@ Admin requests use `Authorization: Bearer <token>`. Request validation errors
 return status `422` with a JSON `message` and, when available, a `details` object.
 Signup creates an admin account with a bcrypt-hashed password. Passwords must be
 non-empty and no more than 72 UTF-8 bytes; duplicate email addresses are rejected.
+Surveys belong to the account that creates them, and accounts can manage only their
+own surveys. Existing surveys without an owner are assigned to the account configured
+by `ADMIN_EMAIL` when the backend starts. Published survey links remain publicly
+accessible to respondents.
