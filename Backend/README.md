@@ -12,8 +12,9 @@ npm install
 npm run dev
 ```
 
-The API listens on port `4000` by default. `FRONTEND_URL` may contain a
-comma-separated list of allowed browser origins.
+The API listens on port `4000` by default. The local frontend and
+`https://querycraft-front.onrender.com` are allowed by default. `FRONTEND_URL`
+may contain additional comma-separated browser origins.
 
 ## Endpoints
 
