@@ -1,21 +1,32 @@
-# QueryCraft (frontend phase)
+# QueryCraft
 
-React + JavaScript + Vite, styled with plain CSS / CSS Modules.
-The backend does not exist yet; a mock API stands in for it.
-(The full README with architecture and trade-offs comes with the backend phase.)
+React + Vite frontend with an Express API and MongoDB backend.
 
-## Run it
+## Run the backend
 
-```bash
+In a terminal from `Backend`:
+
+```powershell
+Copy-Item .env.example .env
+# Set MONGODB_URI, JWT_SECRET, ADMIN_EMAIL, and ADMIN_PASSWORD in .env
 npm install
 npm run dev
 ```
 
-Open the URL Vite prints (usually http://localhost:5173).
+## Run the frontend
 
-- Admin sign-in: `admin@example.com` / `admin123` (demo credentials, mock only)
-- A published sample survey is seeded on first run: `/s/s_demo`
-- To reset all data, clear this site's localStorage in your browser dev tools.
+From the repository root, in a separate terminal:
+
+```powershell
+Copy-Item .env.example .env
+npm install
+npm run dev
+```
+
+Vite runs on `http://localhost:5173` by default. `VITE_API_URL` defaults to
+`http://localhost:4000/api`; set it in the root `.env` if the backend runs elsewhere.
+The first backend startup creates the admin account configured in `Backend/.env`.
+See [Backend/README.md](./Backend/README.md) for backend setup and endpoints.
 
 ## Routes
 
@@ -28,15 +39,11 @@ Open the URL Vite prints (usually http://localhost:5173).
 | `/admin/surveys/:id/analytics` | admin  | Results dashboard               |
 | `/s/:id`                       | public | Respondent form (no login)      |
 
-## Folder layout
+## Code layout
 
 ```
-src/
-  api/        mockApi.js (fake backend), token.js, index.js (swap point)
-  context/    AuthContext (session + login/logout)
-  utils/      surveyLogic.js (conditions, validation, schema helpers)
-  components/ QuestionEditor, ConditionEditor, QuestionRenderer, AppShell...
-  pages/      Login, SurveyList, SurveyBuilder, SurveyForm, Analytics
+Frontend/src/  React app and HTTP API client
+Backend/src/   Express routes, controllers, MongoDB models, and validation
 ```
 
 ## Survey schema (stored as JSON)
@@ -74,11 +81,8 @@ src/
 }
 ```
 
-A response is stored separately: `{ id, surveyId, submittedAt, answers: { [questionId]: value } }`.
+A response is stored separately in MongoDB: `{ id, surveyId, submittedAt, answers: { [questionId]: value } }`.
 Choice answers store option ids, so renaming an option never breaks old results.
 
-## Switching to the real backend later
-
-Every component imports from `src/api/index.js`. When the backend is ready, write
-`src/api/httpApi.js` with the same methods and return shapes (see the REST mapping at the
-top of `mockApi.js`), then change the single export line in `src/api/index.js`.
+The frontend API client lives in `Frontend/src/api/httpApi.js`; all pages access it through
+`Frontend/src/api/index.js`.
